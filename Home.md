@@ -1,3 +1,7 @@
+>
+> Allgemeine Informationen, Tipps und Hinweise zu [KIMB-Notes](https://github.com/kimbtech/KIMB-Notes/).
+>
+
 - **[[Workflow|Workflow]]**
     - [[Login|Workflow#login]]
         - *[[Authentifikationslinks|Workflow#authentifikationslinks]]*
