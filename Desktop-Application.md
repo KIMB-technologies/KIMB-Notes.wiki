@@ -19,3 +19,13 @@ Im Menü hat man jederzeit die Möglichkeit sich auszuloggen, dadurch wird der A
 >
 
 #### Andere Betriebssysteme
+Da die Application auf dem Electron-Framework aufbaut ist sie auch auf anderen Betriebssystemen lauffähig.
+1. Laden Sie die passende Version von Electron [hier](https://github.com/electron/electron/releases) herunter.
+2. Entpacken Sie die Datei und gehen Sie in den `resources`-Ordner.
+3. Laden Sie die `app.asar.zip` [hier](https://github.com/kimbtech/KIMB-Notes-Desktop/releases) herunter und entpacken Sie auch diese.
+4. Kopieren Sie nun die `app.asar` in den `resources`-Ordner.
+5. Verlassen Sie den `resources`-Ordner wieder und starten Sie `electron[.exe\.app]`, nun sollte KIMB-Notes-Desktop starten.
+
+>
+> Es kann sein, dass auf diesem Weg das Icon oder der Programmnamen nicht korrekt erkannt werden. 
+>
