@@ -1,14 +1,14 @@
-- [[Workflow|Workflow]]
-    - Login
-        - Authentifikationslinks
-    - Notizliste
-    - Notiz erstellen
-        - Markdown
-        - Verlauf
-        - Freigabe
-- [[Serveradministration|Serveradministration]]
-    - Installation
-    - User verwalten
-    - Updates
-- [[Desktop-Application|Desktop-Application]]
+- **[[Workflow|Workflow]]**
+    - [[Login|Workflow#login]]
+        - *[[Authentifikationslinks|Workflow#authentifikationslinks]]*
+    - [[Notizliste|Workflow#notizliste]]
+    - [[Notiz erstellen|Workflow#notiz-erstellen]]
+        - *[[Markdown|Workflow#markdown]]*
+        - *[[Verlauf|Workflow#verlauf]]*
+        - *[[Freigabe|Workflow#freigabe]]*
+- **[[Serveradministration|Serveradministration]]**
+    - [[Installation|Serveradministration#installation]]
+    - [[User verwalten|Serveradministration#user-verwalten]]
+    - [[Updates|Serveradministration#updates]]
+- **[[Desktop-Application|Desktop-Application]]**
 
