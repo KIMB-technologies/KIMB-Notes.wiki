@@ -1,4 +1,4 @@
-- Workflow
+- [[Workflow|Workflow]]
     - Login
         - Authentifikationslinks
     - Notizliste
@@ -6,9 +6,9 @@
         - Markdown
         - Verlauf
         - Freigabe
-- Serveradministration
+- [[Serveradministration|Serveradministration]]
     - Installation
     - User verwalten
     - Updates
-- Desktop-Application
+- [[Desktop-Application|Desktop-Application]]
 
