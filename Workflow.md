@@ -94,4 +94,13 @@ Der Server sichert bei größeren Änderungen oder Änderungen nach längerer Ze
 Über den Button `Verlauf` lässt sich eine Übersicht aller gespeicherten Versionen und deren Unterschiede zur aktuellen Version aufrufen. Auch ist es hier möglich zu einer der Versionen zurückzukehren. (Dabei bleibt der Verlauf unverändert, es wird also nicht zurückgesprungen, sondern einfach die alte Version als neu hinzugefügt.) 
 
 ### Freigabe
+Über den Button `Freigabe` lässt sich die aktuelle Notiz über einen Link freigeben.
 
+Nach den Klick sehen Sie eine Liste aller vorhandenen Freigaben mit Zeitpunkt der Erstellung und des letzten Aufrufs sowie der Anzahl aller Aufrufe. Weiterhin können Sie den Zugriffslink erneut abrufen (u.a. als QR-Code),
+natürlich ist auch das Löschen möglich.
+
+Bei der Erstellung einer Freigabe werden Sie nach einem Namen gefragt (dieser ist nur für Sie zur Übersicht)
+und gebeten anzugeben, ob man mit dem Link auch bearbeiten darf oder nicht.
+
+Beim Aufruf einer Freigaben wird direkt die Notiz gezeigt, wenn aktiviert, inklusive Eingabefeld.
+Eine Speicherung erfolg hier erst mit einem Klick auf `Schließen`. 
