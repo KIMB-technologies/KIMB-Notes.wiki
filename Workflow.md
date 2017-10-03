@@ -1,8 +1,97 @@
 ## Login
+Es gibt verschiedene Möglichkeiten sich in die WebApp einzuloggen.
+
+Normalerweise wird einfach der Link im Browser aufgerufen, um sich mittels Username und Passwort einzuloggen.
+
+Wenn man sich häufiger auf ein und dem selben Gerät einloggt, ist es sinnvoll auf Authentifikationslinks oder gleich die [[Desktop-Application|Desktop-Application]] umzusteigen.
+
 ### Authentifikationslinks
+Ein Authentifikationslink besteht aus aus dem Link zum Notes-Server sowie dem Username und dem Authentifikationscode, er hat die Form: `https://notes.example.com/#<username>:<authcode>`.
+
+Einen solcher Link wird im Useraccountmanager erstellt, diesen erreicht man über das Personen-Icon oben rechts, welches nach dem Login angezeigt wird. Der Useraccountmanager erlaubt es auch das Passwort zu ändern.
+
+Im Useraccountmanager werden alle Authentifikationscodes aufgelistet (wobei nur der Anfang und der Zeitpunkt der letzten Nutzung sichtbar ist), hier kann man sie auch löschen. 
+
+Jeder Authentifikationscode wird nur einmal vollständig angezeigt, direkt nach der Erstellung. Nutzen Sie also die Möglichkeit den Authentifikationslink mittels QR-Code abzurufen.  
+Hier ist es auch nützlich sich den Authentifikationslink als Lesezeichen zu hinterlegen oder auf einem mobilen Gerät dem Homescreen hinzufügen (KIMB-Notes ist so programmiert, dass es sich dann wie eine App verhält).
+
+Mit einem Klick auf den Link landen Sie jetzt direkt in ihrer Notizliste.
+
 ## Notizliste
+Nach dem Login sehen sie diese Ansicht, hier haben Sie die Möglichkeit ihre Notizen zu öffnen.
+
+Zum Erstellen einer Notiz geben sie oben den gewünschten Namen (lässt sich nicht mehr ändern) an
+und klicken Sie auf `Neu`.  
+Mit den Pfeilen &darr; und &uarr; können Sie die Reihenfolge Ihrer Notizen ändern.
+
+Notizen können nicht gelöscht werden, um Datenverlust zu verhindern. Um eine Notiz jedoch aus der 
+Liste zu verbannen lässt sie sich mittels &#x21bb; archivieren. Sie ist dann immernoch vollständig aus dem Notizarchiv wiederherstellbar. 
+
+>
+> Es ist möglich zwei Notizen mit dem gleichen Namen zu erstellen, sie lassen sich intern durch IDs
+> eindeutig identifizieren. (Aus Gründen der Übersicht ist davon aber abzuraten.) 
+>
+
 ## Notiz erstellen
+Die Ansicht zur Erstellung der Notizen besteht oben aus einer Life-Vorschau der Eingabe und darunter dem eigentlichen Eingabefeld.
+
+Jede Änderung wird im lokal im Browser gespeichert, außerdem werden die Änderungen regelmäßig dem Server mitgeteilt. Sollte es dabei zu Problemen kommen (Internetverbindung getrennt etc.) wird ein Dialog nach dem weiteren Vorgehen fragen.
+
+Mit einem klick auf `Schließen` wird die aktuelle Version an den Server übertragen und wieder die Notizliste aufgerufen.
+
+>
+> Aktuell ist es nicht möglich Dateien in KIMB-Notes hinzuzufügen, es können aber externe Dateien verlinkt und
+> auch externe Bilder eingefügt werden.
+>
+
 ### Markdown
+
+Als Renderer für die Markdown Eingaben kommt [Marked](https://github.com/chjj/marked) zum Einsatz.
+			
+Dabei wird ein etwas veränderter Renderer sowie die Optionen GitHub Flavored Markdown `gfm` und Tabellen `tables` genutzt.  
+Ein gute Einleitung in die Syntax von Markdown befindet sich [hier](https://guides.github.com/features/mastering-markdown/#syntax).  
+(Aktuell wird GitHub Flavored Markdown nicht vollständig untersützt, es fehlen: Task Lists, SHA references, Issue references within a repository, Username @mentions, Emoji - siehe [Issues](https://github.com/kimbtech/KIMB-Notes/issues) für geplante Features).
+
+#### Codeblöcke
+Ein Codeblock hat folgende Form, wobei `lang` für die Sprache des Inhaltes steht (ohne Sprachangabe kein Syntaxhighlighting/ Rendering):
+
+&#x60;&#x60;&#x60;lang    
+ `Code`  
+&#x60;&#x60;&#x60;
+
+Syntaxhighlighting wird für Codeblöcke mit folgenden Sprachen unterstützt:
+- Markup: `markup`
+- CSS: `css`
+- C: `clike` oder `c`
+- JavaScript: `javascript`
+- Bash: `bash`
+- C++: `cpp`
+- C#: `csharp`
+- Ruby: `ruby`
+- git: `git`
+- INI: `ini`
+- Java: `java`
+- JSON: `json`
+- Lua: `lua`
+- Markdown: `markdown`
+- Matlab: `matlab`
+- Objective C: `objectivec`
+- Perl: `perl`
+- PHP: `php`
+- Python: `python`
+- R: `r`
+- SQL: `sql`
+- Swift: `swift`
+
+Weiterhin werden Codeblöcke mit folgenden Sprachen gerendert:
+- LaTeX (nur Mathe): `tex`
+
+Basierend auf [PrismJS](http://prismjs.com/index.html) und [KaTeX](https://khan.github.io/KaTeX/)
+
 ### Verlauf
+Der Server sichert bei größeren Änderungen oder Änderungen nach längerer Zeit die vorherigen Versionen und legt so einen Verlauf an.
+
+Über den Button `Verlauf` lässt sich eine Übersicht aller gespeicherten Versionen und deren Unterschiede zur aktuellen Version aufrufen. Auch ist es hier möglich zu einer der Versionen zurückzukehren. (Dabei bleibt der Verlauf unverändert, es wird also nicht zurückgesprungen, sondern einfach die alte Version als neu hinzugefügt.) 
+
 ### Freigabe
 
