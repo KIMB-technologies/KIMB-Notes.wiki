@@ -1,0 +1,14 @@
+- Workflow
+    - Login
+        - Authentifikationslinks
+    - Notizliste
+    - Notiz erstellen
+        - Markdown
+        - Verlauf
+        - Freigabe
+- Serveradministration
+    - Installation
+    - User verwalten
+    - Updates
+- Desktop-Application
+
