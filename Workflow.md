@@ -20,7 +20,7 @@ Mit einem Klick auf den Link landen Sie jetzt direkt in ihrer Notizliste.
 ## Notizliste
 Nach dem Login sehen sie diese Ansicht, hier haben Sie die Möglichkeit ihre Notizen zu öffnen.
 
-Zum Erstellen einer Notiz geben sie oben den gewünschten Namen (lässt sich nicht mehr ändern) an
+Zum Erstellen einer Notiz geben Sie oben den gewünschten Namen (lässt sich nicht mehr ändern) an
 und klicken Sie auf `Neu`.  
 Mit den Pfeilen &darr; und &uarr; können Sie die Reihenfolge Ihrer Notizen ändern.
 
@@ -35,13 +35,19 @@ Liste zu verbannen lässt sie sich mittels &#x21bb; archivieren. Sie ist dann im
 ## Notiz erstellen
 Die Ansicht zur Erstellung der Notizen besteht oben aus einer Life-Vorschau der Eingabe und darunter dem eigentlichen Eingabefeld.
 
-Jede Änderung wird im lokal im Browser gespeichert, außerdem werden die Änderungen regelmäßig dem Server mitgeteilt. Sollte es dabei zu Problemen kommen (Internetverbindung getrennt etc.) wird ein Dialog nach dem weiteren Vorgehen fragen.
+Jede Änderung wird lokal im Browser gespeichert, außerdem werden die Änderungen regelmäßig dem Server mitgeteilt. Sollte es dabei zu Problemen kommen (Internetverbindung getrennt etc.) wird ein Dialog nach dem weiteren Vorgehen fragen.
 
 Mit einem klick auf `Schließen` wird die aktuelle Version an den Server übertragen und wieder die Notizliste aufgerufen.
 
 >
 > Aktuell ist es nicht möglich Dateien in KIMB-Notes hinzuzufügen, es können aber externe Dateien verlinkt und
 > auch externe Bilder eingefügt werden.
+>
+
+>
+> Die Inhalte ihrer Notiz liegen auf dem Server unverschlüsselt vor, sofern der Server `https` nutzt ist  
+> die Übertragung der Daten verschlüsselt.  
+> Das Passwort wird immer geschützt übertragen und liegt nie klar auf dem Server vor (SaltedHash).
 >
 
 ### Markdown
