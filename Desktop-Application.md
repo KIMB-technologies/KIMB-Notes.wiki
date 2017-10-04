@@ -19,7 +19,7 @@ Im Menü hat man jederzeit die Möglichkeit sich auszuloggen, dadurch wird der A
 >
 
 ### Andere Betriebssysteme
-Da die Application auf dem Electron-Framework aufbaut ist sie auch auf anderen Betriebssystemen lauffähig.
+Da die Application auf dem Electron-Framework aufbaut, ist sie auch auf anderen Betriebssystemen lauffähig.
 1. Laden Sie die passende Version von Electron [hier](https://github.com/electron/electron/releases) herunter.
 2. Entpacken Sie die Datei und gehen Sie in den `resources`-Ordner.
 3. Laden Sie die `app.asar.zip` [hier](https://github.com/kimbtech/KIMB-Notes-Desktop/releases) herunter und entpacken Sie auch diese.
