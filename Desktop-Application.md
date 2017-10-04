@@ -18,7 +18,7 @@ Im Menü hat man jederzeit die Möglichkeit sich auszuloggen, dadurch wird der A
 > Beide Programme arbeiten ab Versionen `0.9.0` in allen Kombinationen miteinander.
 >
 
-#### Andere Betriebssysteme
+### Andere Betriebssysteme
 Da die Application auf dem Electron-Framework aufbaut ist sie auch auf anderen Betriebssystemen lauffähig.
 1. Laden Sie die passende Version von Electron [hier](https://github.com/electron/electron/releases) herunter.
 2. Entpacken Sie die Datei und gehen Sie in den `resources`-Ordner.
