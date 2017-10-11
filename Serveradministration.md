@@ -92,7 +92,7 @@ Hinweise zu Update angegeben werden, ist folgende Methode möglich:
 Angaben:
 - "änderbar": kann in der JSON angepasst werden, ohne Probleme zu erzeugen
 - "vom User änderbar": kann der User selbstständig über das Frontend ändern
-- "vom User einstellbar": kann vom User bei Erstellung der z.B. Freigabe angepasst werden
+- "vom User einstellbar": kann vom User bei Erstellung der z.B. Freigabe angepasst, beinflusst werden
 - "nicht änderbar": Änderungen können die Datenstruktur beschädigen
 
 *"vom User änderbar/ einstellbar" kann natürlich auch direkt verändert werden, sollte aber der Sicherheit
@@ -133,10 +133,36 @@ Die `shareslist.json` enthält ein Array mit Objekten für jede einzelne Freigab
             ],
         "created": Integer (Zeitpunkt der Erstellung; änderbar),
         "name": "String (Name der Freigabe; vom User einstellbar)"
+    },
+
+**`user_*.json` & `userslist.json` - User zu Notiz Zuordung**:
+
+Die `userslist.json` enthält ein einfaches Array aller jemals genutzten UserIDs, somit
+können Kollisionen verhindert werden.
+
+Für jeden User gibt es eine `user_*.json`, wobei das `*` für seine UserID steht.
+In der Datei befindet sich eine Array mit Objekten für jede Notiz, die dieser User in seiner Notizliste hat.
+
+    {
+        "name": "String (Name der Notiz in der Notizliste; änderbar)",
+        "noteid": "String (ID der Notiz; nicht änderbar)",
+        "position": Integer ( Sortierung in der Notizliste, größer weiter oben; änderbar)
+    },
+
+**`note_*.history.json` & `note_*.json` - Inhalt der Notiz**:
+
+Die `note_*.json`, wobei das `*` für die ID der Notiz steht, enthält ein einfaches Objekt mit den Werten der Notiz.
+
+    {
+        "noteid": "String (ID der Notiz; nicht änderbar)",
+        "userid": "String (UserID des Eigentümers; änderbar, Notiz einem anderen übertragen)",
+        "name": "String (Name der Notiz; änderbar, vom User einstellbar)",
+        "content": "String (Inhalt der Notiz; vom User änderbar)",
+        "geandert": Integer (Unix-Timestamp der letzten Änderung; vom User einstellbar),
+        "erstellt": Integer (Unix-Timestamp der Erstellung der Notiz; vom User einstellbar)
     }
 
-
-
+Die `note_*.history.json`, wobei das `*` für die ID der Notiz steht, enthält ein einfaches Array mit den verschiedenen Versionen der Notiz. Wobei auch jeweils der Zeitpunkt der Version gespeichert ist.
 
 
 
