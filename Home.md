@@ -4,7 +4,7 @@
 
 - **[[Workflow|Workflow]]**
     - [[Login|Workflow#login]]
-        - *[[Authentifikationslinks|Workflow#authentifikationslinks]]*
+        - *[[Authentifikationslink|Workflow#authentifikationslinks]]*
     - [[Notizliste|Workflow#notizliste]]
     - [[Notiz erstellen|Workflow#notiz-erstellen]]
         - *[[Markdown|Workflow#markdown]]*
@@ -14,5 +14,9 @@
     - [[Installation|Serveradministration#installation]]
     - [[User verwalten|Serveradministration#user-verwalten]]
     - [[Updates|Serveradministration#updates]]
+    - [[Manuelle Änderungen an der Datenstruktur|Serveradministration#manuelle-%C3%84nderungen-an-der-datenstruktur]]
 - **[[Desktop-Application|Desktop-Application]]**
+    - [[Andere-Betriebssysteme|Desktop-Application#andere-betriebssysteme]]
+
+
 
