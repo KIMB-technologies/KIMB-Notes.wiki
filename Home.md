@@ -10,7 +10,7 @@
         - *[[Markdown|Workflow#markdown]]*
         - *[[Verlauf|Workflow#verlauf]]*
         - *[[Freigabe|Workflow#freigabe]]*
-- **[[Serveradministration|Serveradministration]]** *ToDo*
+- **[[Serveradministration|Serveradministration]]**
     - [[Installation|Serveradministration#installation]]
     - [[User verwalten|Serveradministration#user-verwalten]]
     - [[Updates|Serveradministration#updates]]
