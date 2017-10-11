@@ -1,4 +1,36 @@
 ## Installation
+
+>
+> KIMB-Notes wurde für PHP 7 entwickelt und speichert seine Datein in einer Verzeichnisstruktur mittels
+> JSON-Dateien.
+>
+
+1. Unter [Releases](https://github.com/kimbtech/KIMB-Notes/releases) kann die aktuellste Version
+von KIMB-Notes-Server heruntergeladen werden.  
+Wählen Sie einfach die ZIP oder TarGz und entpacken Sie diese auf dem gewünschten Webserver.  
+Im Folgen gehen wir davon aus, dass der Ordner mit dem Inhalt des Archivs unter `https://notes.example.com/`
+verfügbar ist.
+2. Rufen Sie `https://notes.example.com/install/` auf und folgen Sie den Anweisungen.
+    1. Ihnen wird vorgeschlagen, das Tool unter `https://notes.example.com/system/`
+    verfügbar zu machen. Sie können hier auch `https://notes.example.com/` angeben, dann
+    müssen Sie nach der Installation die Dateien aus `/system/` nach `/` verschieben.
+    2. Als Verzeichnis für die Bibliotheken können Sie `https://notes.example.com/js-files/`
+    nehmen.
+3. Jetzt wurde KIMB-Notes konfiguriert und ein erster Administrator wurde erstellt.
+4. Zum Abschluss sollten Sie das Verzeichnis `/install/` löschen.  
+(Der Installer ist zwar auch so gesperrt, aber er wird nicht weiter benötigt!)
+5. Wenn Sie wie in 2.i. vorgeschlagen `https://notes.example.com/` als URL gewählt haben, dann müssen noch alle 
+Inhalte des Ordners `/system/` nach `/` verschoben werden, der leere Ordner `/system/` kann gelöscht werden.
+6. Wenn Sie das `/js-files/` Verzeichnis nicht nutzen, können Sie auch dieses löschen.
+7. Nun können Sie sich unter `https://notes.example.com/` mit den Daten des ersten Administrators einloggen
+
+
+>
+> Für die **Entwicklung** können Sie einfach dieses Repository clonen und anschließend
+> mittles `php -S localhost:8000` einen Server starten.  
+> KIMB-Notes finden Sie dann unter http://localhost:8000/system/
+>
+
 ## User verwalten
 ## Updates
 
