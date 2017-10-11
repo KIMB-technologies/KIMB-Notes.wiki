@@ -32,8 +32,20 @@ Inhalte des Ordners `/system/` nach `/` verschoben werden, der leere Ordner `/sy
 >
 
 ## User verwalten
-## Updates
+Loggen Sie sich als Administrator wie ein ganz normaler User ein.
+Neben dem Icon für den Useraccountmanager finden Sie oben rechts jetzt auch ein Icon für den Adminstrationsdialog (die Zange).
+
+In diesem Dialog werden Ihnen alle User des System, mit UserID, Username und dem Adminstatus, angezeigt.
+Sie haben die Möglichkeit jeden dieser User zu löschen. Dabei wird nur der Account (Username, Passwort, Authentifikationslinks) gelöscht, die Notizen des Users bleiben weiterhin auf dem Server. *(Sie können dann aber nur noch manuell wiederhergestellt werden.)*
+
+Weiterhin können Sie unter der Tabelle auch neue User hinzufügen. Neben Username und Passwort können Sie noch
+bestimmen, ob der neue User auch Adminstratorrechte haben soll. (Es gibt keine verschiedenen Adminstratorlevel und Änderungen an der Rechte und des Usernames sind nur manuell möglich.)
 
 >
-> ***ToDo***
+> **Achtung:** Aktuell ist es noch möglich mehrere User mit dem gleichen Username zu erstellen.
+> Dies bringt das System nicht durcheinander, das intern immer die eindeutige UserID genutzt wird.
+> Nur kann sich der zweite User nicht einloggen, da immer das Passwort des ersten geprüft wird.
 >
+
+
+## Updates
