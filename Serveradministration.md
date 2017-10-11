@@ -70,22 +70,73 @@ Hinweise zu Update angegeben werden, ist folgende Methode möglich:
 > Datenverlust kommen!
 >
 
-**Struktur des Verzeichnisses:**
+### Struktur des Verzeichnisses
+
 - `data/`
-    - `notes/`
-        - `note_*.history.json`
-        - `note_*.json`
-        - `noteslist.json`
-        - `sharecodes.json`
-        - `shareslist.json`
-    - `user/`
-        - `user_*.json`
-        - `userslist.json`
-    - `config.example.json`
-    - `config.json`
-    - `userlist.json`
+    - `notes/` Enthält die eigentlichen Notizen, deren Verlauf und Freigaben
+        - `note_*.history.json` Verlauf der Notiz
+        - `note_*.json` Inhalt der Notiz
+        - `noteslist.json` Liste aller IDs der Notizen
+        - `sharecodes.json` Liste aller Freigabecodes
+        - `shareslist.json` Liste der aktuellen Freigaben
+    - `user/` Enthält Userlisten, Zuordung User zu Notizen
+        - `user_*.json` Zuordung User zu Norizen
+        - `userslist.json` List aller IDs der User
+    - `config.example.json` Beispiel für die Systemkonfiguration
+    - `config.json` Systemkonfiguration, wird vom Installer geschrieben
+    - `userlist.json` Liste aller Useraccounts
 
 *(`*` ist Platzhalt für IDs)*
+
+### Bestimmte Dateien
+Angaben:
+- "änderbar": kann in der JSON angepasst werden, ohne Probleme zu erzeugen
+- "vom User änderbar": kann der User selbstständig über das Frontend ändern
+- "vom User einstellbar": kann vom User bei Erstellung der z.B. Freigabe angepasst werden
+- "nicht änderbar": Änderungen können die Datenstruktur beschädigen
+
+*"vom User änderbar/ einstellbar" kann natürlich auch direkt verändert werden, sollte aber der Sicherheit
+halber über das Frontend geschehen!*
+
+>
+> **Achtung:** Sollte eine der Dateien nach den Änderungen kein valides JSON mehr sein, dann
+> wird ihr gesamter Inhalt auf `[]` zurückgesetzt!
+> 
+
+**`userlist.json` - Liste aller Useraccounts**:
+
+Array mit Objekt für jeden User. Ein Objekt ist wie folgt aufgebaut:
+
+    {
+        "username": "String (Username; änderbar)",
+        "password": "String (PasswortHash sha256( sha256( <pass> ) '+' <salt> ) ); vom User änderbar )",
+        "salt": "String (Salt für PasswortHash; vom User änderbar)",
+        "userid": "String (eindeutige UserID; nicht änderbar)",
+        "admin": Boolean (Adminrechte; änderbar),
+        "authcodes": {
+            "String (Authcode)": Integer (UNIX-Timestamp zuletzt verwendet; vom User einstellbar),
+        }
+    },
+
+**`sharecodes.json` & `shareslist.json` - Freigaben**:
+
+Die `sharecodes.json` enthält ein einfaches Array aller jemals benutzten Codes für Freigaben, dadruch
+können Kollisionen verhindert werden.
+
+Die `shareslist.json` enthält ein Array mit Objekten für jede einzelne Freigabe, ein Objekt besteht aus:
+
+    {
+        "authcode": "String (Authcode für die Freigabe; änderbar)",
+        "noteid": "String (ID der freizugebenden Noriz; vom User einstellbar)",
+        "edit": Boolean (Bearbeiten erlauben; vom User einstellbar),
+        "lastAccessed": [ Integer (Zeitpunkt eines Aufrufs; änderbar)
+            ],
+        "created": Integer (Zeitpunkt der Erstellung; änderbar),
+        "name": "String (Name der Freigabe; vom User einstellbar)"
+    }
+
+
+
 
 
 
