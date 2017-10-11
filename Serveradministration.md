@@ -22,7 +22,8 @@ verfügbar ist.
 5. Wenn Sie wie in 2.i. vorgeschlagen `https://notes.example.com/` als URL gewählt haben, dann müssen noch alle 
 Inhalte des Ordners `/system/` nach `/` verschoben werden, der leere Ordner `/system/` kann gelöscht werden.
 6. Wenn Sie das `/js-files/` Verzeichnis nicht nutzen, können Sie auch dieses löschen.
-7. Nun können Sie sich unter `https://notes.example.com/` mit den Daten des ersten Administrators einloggen
+7. Nun können Sie sich unter `https://notes.example.com/` mit den Daten des ersten Administrators einloggen.
+8. Die Verzeichnisse `data` und `php` <u>dürfen nicht</u> aus dem Web erreichbar sein, bei Nutzung eines Apache-Servers werden sie automatisch mittels `.htaccess` gesperrt. Bei anderen Servern muss dies manuell geschehen!
 
 
 >
@@ -39,13 +40,28 @@ In diesem Dialog werden Ihnen alle User des System, mit UserID, Username und dem
 Sie haben die Möglichkeit jeden dieser User zu löschen. Dabei wird nur der Account (Username, Passwort, Authentifikationslinks) gelöscht, die Notizen des Users bleiben weiterhin auf dem Server. *(Sie können dann aber nur noch manuell wiederhergestellt werden.)*
 
 Weiterhin können Sie unter der Tabelle auch neue User hinzufügen. Neben Username und Passwort können Sie noch
-bestimmen, ob der neue User auch Adminstratorrechte haben soll. (Es gibt keine verschiedenen Adminstratorlevel und Änderungen an der Rechte und des Usernames sind nur manuell möglich.)
+bestimmen, ob der neue User auch Adminstratorrechte haben soll. (Es gibt keine verschiedenen Adminstratorlevel und Änderungen der Rechte und des Usernames sind nur manuell möglich.)
 
 >
 > **Achtung:** Aktuell ist es noch möglich mehrere User mit dem gleichen Username zu erstellen.
-> Dies bringt das System nicht durcheinander, das intern immer die eindeutige UserID genutzt wird.
+> Dies bringt das System nicht durcheinander, da intern immer die eindeutige UserID genutzt wird.
 > Nur kann sich der zweite User nicht einloggen, da immer das Passwort des ersten geprüft wird.
 >
 
-
 ## Updates
+Es gibt keine automatische Updatefunktion, sofern eine neue Version verfügbar ist und keine
+Hinweise zu Update angegeben werden, ist folgende Methode möglich:
+
+1. Erstellen Sie ein vollständiges Backup des Ordners `<webspace>/<notes>/data/`.
+2. Löschen Sie alle Ordner und Dateien in `<webspace>/<notes>/`.
+3. Entpacken Sie die neue Version nach `<webspace>/<notes>/`.
+4. Ersetzen Sie den entpackten Ordner `<webspace>/<notes>/data/` durch ihr Backup.
+    - Dateien überscheiben
+
+>
+> Bei Updates an der Datenstruktur unter `data` ist KIMB-Notes entweder abwärtskompatibel zur
+> alten Datenstruktur oder es wird ein Updateskript mitgeliefert, welches in den Hinweisen zur 
+> neuen Version angeben wird.
+>
+
+## Manuelle Änderungen an der Datenstruktur
