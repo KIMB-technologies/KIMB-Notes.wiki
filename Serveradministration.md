@@ -65,3 +65,27 @@ Hinweise zu Update angegeben werden, ist folgende Methode möglich:
 >
 
 ## Manuelle Änderungen an der Datenstruktur
+>
+> **Achtung:** Machen Sie immer ein Backup der Daten, bevor Sie etwas ändern, sonst kann es zu
+> Datenverlust kommen!
+>
+
+**Struktur des Verzeichnisses:**
+- `data/`
+    - `notes/`
+        - `note_*.history.json`
+        - `note_*.json`
+        - `noteslist.json`
+        - `sharecodes.json`
+        - `shareslist.json`
+    - `user/`
+        - `user_*.json`
+        - `userslist.json`
+    - `config.example.json`
+    - `config.json`
+    - `userlist.json`
+
+*(`*` ist Platzhalt für IDs)*
+
+
+
