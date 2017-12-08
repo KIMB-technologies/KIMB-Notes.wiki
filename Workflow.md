@@ -45,7 +45,7 @@ Mit einem klick auf `Schließen` wird die aktuelle Version an den Server übertr
 >
 
 >
-> Die Inhalte ihrer Notiz liegen auf dem Server unverschlüsselt vor, sofern der Server `https` nutzt ist  
+> Die Inhalte ihrer Notiz liegen auf dem Server unverschlüsselt vor, sofern der Server `https` nutzt ist
 > die Übertragung der Daten verschlüsselt.  
 > Das Passwort wird immer geschützt übertragen und liegt nie klar auf dem Server vor (SaltedHash).
 >
