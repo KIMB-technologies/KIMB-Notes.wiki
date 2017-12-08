@@ -27,5 +27,5 @@ Da die Application auf dem Electron-Framework aufbaut, ist sie auch auf anderen 
 5. Verlassen Sie den `resources`-Ordner wieder und starten Sie `electron[.exe\.app]`, nun sollte KIMB-Notes-Desktop starten.
 
 >
-> Es kann sein, dass auf diesem Weg das Icon oder der Programmnamen nicht korrekt erkannt werden. 
+> Es kann sein, dass auf diesem Weg das Icon oder der Programmname nicht korrekt erkannt werden. 
 >
