@@ -1,4 +1,4 @@
-## Installation
+## Installation v0.9.0
 
 >
 > KIMB-Notes wurde für PHP 7 entwickelt und speichert seine Datein in einer Verzeichnisstruktur mittels
