@@ -15,7 +15,11 @@ Im Menü hat man jederzeit die Möglichkeit sich auszuloggen, dadurch wird der A
 
 >
 > Die Version der Desktop-Application muss nicht mit der des Servers übereinstimmen.
-> Beide Programme arbeiten ab Versionen `0.9.0` in allen Kombinationen miteinander.
+> Beide Programme arbeiten in Versionen `0.9.0` miteinander.
+>
+
+>
+> Aktuell wird die Serverversion 1.0 noch nicht von der App unterstützt!
 >
 
 ### Andere Betriebssysteme
