@@ -18,5 +18,5 @@
 - **[[Programmstruktur|Programmstruktur]]**
     - [[Server API|Programmstruktur#server-api]]
     - [[WebApp|Programmstruktur#webapp]]
-    - [[Desktop Applikation|Programmstruktur#desktop-applikation]]
+    - [[Desktop-Application|Programmstruktur#desktop-application]]
 
