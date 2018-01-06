@@ -1,4 +1,4 @@
-## Installation v0.9.0
+## Installation
 
 >
 > KIMB-Notes wurde für PHP 7 entwickelt und speichert seine Datein in einer Verzeichnisstruktur mittels
@@ -14,16 +14,15 @@ verfügbar ist.
     1. Ihnen wird vorgeschlagen, das Tool unter `https://notes.example.com/system/`
     verfügbar zu machen. Sie können hier auch `https://notes.example.com/` angeben, dann
     müssen Sie nach der Installation die Dateien aus `/system/` nach `/` verschieben.
-    2. Als Verzeichnis für die Bibliotheken können Sie `https://notes.example.com/js-files/`
-    nehmen.
-3. Jetzt wurde KIMB-Notes konfiguriert und ein erster Administrator wurde erstellt.
+    2. Nachdem die Konfiguration geschrieben wurde, müssen Sie noch einen
+    ersten Administrator erstellen. Wählen sie einen eigenen Username und ein gutes Passwort.
+3. Jetzt ist KIMB-Notes betriebsbereit und kann unter der gewählten URL aufgerufen werden.
 4. Zum Abschluss sollten Sie das Verzeichnis `/install/` löschen.  
-(Der Installer ist zwar auch so gesperrt, aber er wird nicht weiter benötigt!)
+(Der Installer ist zwar auch so gesperrt, aber er wird nicht weiter benötigt!)   
+Es bietet sich auch an das Verzeichnis `build` zu löschen.
 5. Wenn Sie wie in 2.i. vorgeschlagen `https://notes.example.com/` als URL gewählt haben, dann müssen noch alle 
 Inhalte des Ordners `/system/` nach `/` verschoben werden, der leere Ordner `/system/` kann gelöscht werden.
-6. Wenn Sie das `/js-files/` Verzeichnis nicht nutzen, können Sie auch dieses löschen.
-7. Nun können Sie sich unter `https://notes.example.com/` mit den Daten des ersten Administrators einloggen.
-8. Die Verzeichnisse `data` und `php` <u>dürfen nicht</u> aus dem Web erreichbar sein, bei Nutzung eines Apache-Servers werden sie automatisch mittels `.htaccess` gesperrt. Bei anderen Servern muss dies manuell geschehen!
+8. Die Verzeichnisse `data` und `php` (unter `system`) <u>dürfen nicht</u> aus dem Web erreichbar sein, bei Nutzung eines Apache-Servers werden sie automatisch mittels `.htaccess` gesperrt. Bei anderen Servern muss dies manuell geschehen!
 
 
 >
@@ -31,6 +30,21 @@ Inhalte des Ordners `/system/` nach `/` verschoben werden, der leere Ordner `/sy
 > mittles `php -S localhost:8000` einen Server starten.  
 > KIMB-Notes finden Sie dann unter http://localhost:8000/system/
 >
+
+### Eigene Builds und Entwicklung
+
+Während der Entwicklung werden natürlich JSON-Dateien angelegt und verändert. Weiterhin wird an den
+CSS-, JS- und PHP-Dateien Code hinzugefügt und entfernt. Bei den JS- und CSS-Dateien bietet es sich an
+an den Dateien mit Endung `.dev.js`, `.dev.css` zu arbeiten.
+
+>
+> Werden neue Dateien hinzugefügt, dann müssen diese in der AppCache.php eingetragen werden.
+> Und evtl. auch für den Buildvorgang gelistet werden.
+>
+
+Wenn alles im Entwicklungsmodus funktioniert, dann können über das Build-Skript im Ordner `build` die
+JSON-Dateien zurückgesetzt und die CSS- und JS-Dateien minimiert und zusammengefügt werden.
+(Eine Readme zum NodeJS-Skript befindet sich dort.)
 
 ## User verwalten
 Loggen Sie sich als Administrator wie ein ganz normaler User ein.
@@ -41,12 +55,6 @@ Sie haben die Möglichkeit jeden dieser User zu löschen. Dabei wird nur der Acc
 
 Weiterhin können Sie unter der Tabelle auch neue User hinzufügen. Neben Username und Passwort können Sie noch
 bestimmen, ob der neue User auch Adminstratorrechte haben soll. (Es gibt keine verschiedenen Adminstratorlevel und Änderungen der Rechte und des Usernames sind nur manuell möglich.)
-
->
-> **Achtung:** Aktuell ist es noch möglich mehrere User mit dem gleichen Username zu erstellen.
-> Dies bringt das System nicht durcheinander, da intern immer die eindeutige UserID genutzt wird.
-> Nur kann sich der zweite User nicht einloggen, da immer das Passwort des ersten geprüft wird.
->
 
 ## Updates
 Es gibt keine automatische Updatefunktion, sofern eine neue Version verfügbar ist und keine
