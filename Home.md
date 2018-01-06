@@ -10,6 +10,7 @@
         - *[[Markdown|Workflow#markdown]]*
         - *[[Verlauf|Workflow#verlauf]]*
         - *[[Freigabe|Workflow#freigabe]]*
+    - [[Offline Modus|Workflow#offline-modus]]
 - **[[Serveradministration|Serveradministration]]**
     - [[Installation|Serveradministration#installation]]
     - [[User verwalten|Serveradministration#user-verwalten]]
