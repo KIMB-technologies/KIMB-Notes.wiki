@@ -37,6 +37,8 @@ Die Ansicht zur Erstellung der Notizen besteht oben aus einer Life-Vorschau der 
 
 Jede Änderung wird lokal im Browser gespeichert, außerdem werden die Änderungen regelmäßig dem Server mitgeteilt. Sollte es dabei zu Problemen kommen (Internetverbindung getrennt etc.) wird ein Dialog nach dem weiteren Vorgehen fragen.
 
+Unten links befindet sich ein Indikator, welcher anzeigt ob der aktuelle Stand mit dem Server abgeglichen wurde oder nicht. Falls es Änderungen gibt, können diese mit einem Klick auf den Indikator übertragen werden.
+
 Mit einem klick auf `Schließen` wird die aktuelle Version an den Server übertragen und wieder die Notizliste aufgerufen.
 
 >
@@ -47,7 +49,8 @@ Mit einem klick auf `Schließen` wird die aktuelle Version an den Server übertr
 >
 > Die Inhalte ihrer Notiz liegen auf dem Server unverschlüsselt vor, sofern der Server `https` nutzt ist
 > die Übertragung der Daten verschlüsselt.  
-> Das Passwort wird immer geschützt übertragen und liegt nie klar auf dem Server vor (SaltedHash).
+> Das Passwort für das Login in KIMB-Notes wird immer geschützt übertragen und liegt nie in Klartext
+> auf dem Server vor (SaltedHash; SHA256).
 >
 
 ### Markdown
@@ -97,7 +100,7 @@ Basierend auf [PrismJS](http://prismjs.com/index.html) und [KaTeX](https://khan.
 ### Verlauf
 Der Server sichert bei größeren Änderungen oder Änderungen nach längerer Zeit die vorherigen Versionen und legt so einen Verlauf an.
 
-Über den Button `Verlauf` lässt sich eine Übersicht aller gespeicherten Versionen und deren Unterschiede zur aktuellen Version aufrufen. Auch ist es hier möglich zu einer der Versionen zurückzukehren. (Dabei bleibt der Verlauf unverändert, es wird also nicht zurückgesprungen, sondern einfach die alte Version als neu hinzugefügt.) 
+Über den Button `Verlauf` lässt sich eine Übersicht aller gespeicherten Versionen und deren Unterschiede zur aktuellen Version aufrufen. Auch ist es hier möglich zu einer der Versionen zurückzukehren. (Dabei bleibt der Verlauf unverändert, es wird also nicht zurückgesprungen, sondern einfach die alte Version als aktuelle hinzugefügt.) 
 
 ### Freigabe
 Über den Button `Freigabe` lässt sich die aktuelle Notiz über einen Link freigeben.
@@ -110,3 +113,25 @@ und gebeten anzugeben, ob man mit dem Link auch bearbeiten darf oder nicht.
 
 Beim Aufruf einer Freigaben wird direkt die Notiz gezeigt, wenn aktiviert, inklusive Eingabefeld.
 Eine Speicherung erfolg hier erst mit einem Klick auf `Schließen`. 
+
+## Offline Modus
+KIMB-Notes besitzt einen Offline Modus, welcher mittels WebCache erstellt wurde.
+
+Das heißt, dass beim ersten Aufruf von KIMB-Notes das gesamte Tool im Browser gespeichert wird und danach auch ohne Internetverbindung aufgerufen werden kann (einfach den Link aufrufen, bzw. den Shortcut auf dem Homescreen).
+
+Mit vorhandener Internetverbindung werden die Inhalte der jeweiligen Notizen lokal gespeichert und können dann auch ohne Internetverbindung zwischendurch aufgerufen und geändert werden. Die Änderungen werden dann beim nächsten Start von KIMB-Notes mit vorhandener Internetverbindung auf den Server hochgeladen.
+
+>
+> Achtung, Browser löschen das Programm und evtl. Teile der Daten, wenn der Speicher auf der Festplatte knapp
+> wird oder eine Seite lange nichtmehr aufgerufen wurde.
+>
+
+>
+> Im Offline Modus sind einige Buttons, deren Funktionen eine Internetverbindung benötigen, ausgeblendet
+> (z.B.: Freigabe, Verlauf, Notizarchiv, Authentifikationslinks bearbeiten).
+>
+
+>
+> Achtung, sollte man an mehreren Geräten Offline Änderungen an der gleichen Notiz vornehmen, besteht die
+> Gefahr, dass Daten überschrieben werden.
+>
