@@ -13,7 +13,7 @@
     - [[Offline Modus|Workflow#offline-modus]]
 - **[[Serveradministration|Serveradministration]]**
     - [[Installation|Serveradministration#installation]]
-        - *[[Eigene Builds und Entwicklung|Serveradministration#eigene-builds-und-entwicklung]]
+        - *[[Eigene Builds und Entwicklung|Serveradministration#eigene-builds-und-entwicklung]]*
     - [[User verwalten|Serveradministration#user-verwalten]]
     - [[Updates|Serveradministration#updates]]
     - [[Manuelle Änderungen an der Datenstruktur|Serveradministration#manuelle-%C3%84nderungen-an-der-datenstruktur]]
