@@ -78,9 +78,13 @@ Weiterhin gibt es:
         - wird von *Login* gesetzt und von `ajax_request` beachtet
 - Globale Funktionen Allgemein (sowas wie allgemeine API)
     - `void review( enabled )`
-       - einen der drei Bereich im DOM anzeigen, die anderen ausblednen
+       - einen der drei Bereich im DOM anzeigen, die anderen ausblenden
        - `enabled : (login, noteview, noteslist, globalloader)`
     - `void errorMessage( message, remove )`
+        - global eine Fehlermeldung anzeigen
+        - Text der Medlung `String, null` für keine Meldung
+        - (optional, Standard `10`) `int` Zeit in Sekunden bis Meldung verschwindet,
+          `false` um immer anzuzeigen
     - `void ajax_request( task, post, callback, errcallback )`
     - `function confirmDialog(cont, buttons, title)`
 - Globale Variablen von Funktionen (sowas wie public Attribute und Methoden)
