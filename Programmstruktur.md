@@ -62,12 +62,82 @@ Weiterhin gibt es:
 - Offline-Manager
     - Speichert die Offline-Änderungen an Notizen und lädt sie sobald wie möglich hoch.
 
-### Globale Funktionen und Varibalen
+### Globale Funktionen und Variablen
+
+- Globale Variablen Allgemein (sowas wie allgemeine API)
+    - `JSON : userinformation = { "name": String, "id": String, "admin" : bool , "authcode" : String }`
+        - allgemeine Userdaten werden hier verfügbar gehalten
+        - wird im localStorage gesichert 
+    - `bool : systemOfflineMode`
+        - `true`, wenn die WebApp offline ist
+        - wird von der `ajax_request`-Funktion gesetzt
+    - `OfflineManager : systemOfflineManager`
+        - eine Instanz des OfflineManagers
+    - `bool : systemRESTAPI`
+        - `true`, wenn die WebApp REST API nutzt
+        - wird von *Login* gesetzt und von `ajax_request` beachtet
+- Globale Funktionen Allgemein (sowas wie allgemeine API)
+    - `void review( enabled )`
+       - einen der drei Bereich im DOM anzeigen, die anderen ausblednen
+       - `enabled : (login, noteview, noteslist, globalloader)`
+    - `void errorMessage( message, remove )`
+    - `void ajax_request( task, post, callback, errcallback )`
+    - `function confirmDialog(cont, buttons, title)`
+- Globale Variablen von Funktionen (sowas wie public Attribute und Methoden)
+    - `int : errorMessageTimeOut`
+    - `bool : list_first_load`
+    - `CodeMirror : cm_editor`
+    - `function : newerNoteOnServerFound`
+- localStorage Daten
+    - **ToDo**
+
+### Ablauf des Programms und seiner Teile
+Beim Aufruf der Seite wird zuerst der erste Teil *Login* gestartet.
+
+#### Login
+Teil Login geht wie folgt vor
+(bei Nein/ nicht erfolgreich zum nächsten Punkt, bei Ja/ erfolgreich zum Unterpunkt):
+1. Prüfe ob Freigabelink geöffnet
+    - rufe *Freigaben* auf
+2. Prüfe auf Logindaten im localStorage
+    - Authcode vorhanden
+        - nutze REST API für *Notizliste*
+    - Andernfalls prüfe Session
+        - nutze AJAX API für *Notizliste*
+3. Prüfe ob ein Authentifikationslink aufgerufen
+    - Teste den Link am Server
+        - nutze REST API für *Notizliste*
+4. Zeige Loginformular
+    - Bitte User um Eingabe seiner Daten
+    - Versuche mit Daten einzuloggen
+        - nutze AJAX API für *Notizliste*
 
 >
-> **ToDo:** Die Funktionsweisen des System und sein JS-Dateien weiter erklären sowie
-> Hauptfunktionen nennen.
+> Vor dem Aufruf der *Notizliste* wird der Logoutbutton und die
+> Buttons für Account-Manager und evtl. Admin-Dialog angezeigt.  
+> Außerdem wir eine regelmäßige Prüfung der Session gestartet, diese
+> erkennt auch Änderungen an geöffnete Notizen auf dem Server.
 >
+
+>
+> Der *Logoutbutton* zerstört die Session auf dem Server (wenn AJAX API) und löscht entweder den gesamten
+> localStorage oder nur die User-Informationen.
+> Außerdem werden die DOM-Elemente bereinigt.
+>
+
+#### Notizliste
+
+#### Notes
+
+#### Account-Manager
+
+#### Admin-Dialog
+
+#### Notizarchiv
+
+#### Freigaben
+
+#### Offline-Manager
 
 ## Desktop-Application
 
