@@ -15,7 +15,8 @@ Im Menü hat man jederzeit die Möglichkeit sich auszuloggen, dadurch wird der A
 
 >
 > Die Version der Desktop-Application muss nicht mit der des Servers übereinstimmen.
-> Beide Programme arbeiten ab Versionen `0.9.0` in allen Kombinationen miteinander.
+> Die Version `1.0.0` von KIMB-Notes-Dektop benötigt mindestens KIMB-Notes-Server `v.1.0.0A`,
+> ausschließlich die REST API genutzt wird.
 >
 
 ### Andere Betriebssysteme
