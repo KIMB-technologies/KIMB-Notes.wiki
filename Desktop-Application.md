@@ -13,6 +13,8 @@ für den User erstellen. Jeglicher Zugriff auf den Server erfolgt ab jetzt über
 
 Im Menü hat man jederzeit die Möglichkeit sich auszuloggen, dadurch wird der Authentifikationslink gelöscht und die Application wird wieder nach Logindaten fragen.
 
+Außerdem ist im Menü der Freigabebetrachter verfügbar, mit dem Freigabe aufgerufen werden können.
+
 >
 > Die Version der Desktop-Application muss nicht mit der des Servers übereinstimmen.
 > Die Version `1.0.0` von KIMB-Notes-Dektop benötigt mindestens KIMB-Notes-Server `v.1.0.0A`,
