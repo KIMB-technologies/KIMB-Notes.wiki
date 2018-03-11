@@ -31,7 +31,7 @@ Bei Anfragen an die REST API muss immer die UserID (`userid`) und ein Authcode (
 Bei Anfragen an die AJAX API müssen Cookies korrekt behandelt werden und weiterhin hat die Session eine Lebensdauer.
 
 ### Anfragen
-Für die genauen Anfragen siehe [[Server API – Anfragen|Server-API-–-Anfragen]]
+Für die genauen Anfragen siehe [[Server API – Anfragen|Server-API-–-Anfragen]].
 
 ## WebApp
 
