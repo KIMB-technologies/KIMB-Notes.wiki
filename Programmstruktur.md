@@ -23,12 +23,82 @@ Die meisten Tasks (inkl. Parameter) sind für REST und AJAX gleich.
 | `account` | &#10004;   | &#10004;   | Authcode erstellen und löschen, Passwort ändern                         |
 | `share`   | &#10004;   | &#10008;   | Inhalt der Freigaben lesen und schreiben (RESTful, trotzdem `ajax.php`) |
 
-Bei Anfragen an die REST API muss immer die UserID und ein Authcode angegeben werden (Ausnahme in `auth`).  
+Bei Anfragen an die REST API muss immer die UserID (`userid`) und ein Authcode (`authcode`) mittels POST angegeben werden (Ausnahmen in `auth`).  
 Bei Anfragen an die AJAX API müssen Cookies korrekt behandelt werden und weiterhin hat die Session eine Lebensdauer.
 
->
-> **ToDo:** Für jeden Task die Parameter und Ausgaben genau angeben!
-> 
+### Anfragen
+Alle Anfragen werden als POST-Request an die dem Task und Server entsprechende URL gestellt.
+
+	https://<<notes-url>>/[rest/ajax].php?<<task>>
+
+
+Im Folgenden sind die Parameter für `ajax.php` und `rest.php` gleich, falls die Parameter
+`authcode` und `userid` nicht aufgeführt sind, müssen sie bei REST Anfragen hinzugefügt
+werden.
+
+#### Antwort
+Der Server antwortet immer mit einem JSON Objekt, welches mittels PHP erstellt wurde. 
+Der HTTP-Status-Code wird von KIMB-Notes nicht verändert, er zeigt nur Serverfehler und
+Fehlkonfigurationen an.
+
+Aufbau des Objekts:
+
+	{
+		"error" : [], // Array mit Fehlermeldungen, bei "status" : "okay" leer 
+		"status" : "...", // entweder "error" oder "okay"
+		"data" : ... // Daten je nach Anfrage
+	}
+
+Im folgenden werden nur die Daten in `"data"` angegeben.
+
+
+
+#### Task `login`
+- User einloggen (mittels Session/ Cookie)
+
+		{
+			"username" : Username als String [a-z]
+			"password" : Hex des SHA 256 Hashes des Passworts [a-z0-9]
+		}
+
+	Antwort:
+
+		{
+			"id" : UserID des Users als String [a-z]^(30)
+			"admin" : Adminrechte vorhanden? [boolean]
+		}
+
+- Status des Users abfragen (Session noch gültig)
+
+		{
+			"status" : UserID des zu prüfenden Users [a-z]^(30)
+		}
+
+	Antwort:
+
+		Session noch gültig [boolean]
+
+- Users ausloggen (Session löschen/ Cookie erneuern)
+
+		{
+			"logout" : null
+		}
+
+	Antwort:
+
+		[] leeres Array
+
+#### Task `auth`
+
+#### Task `list`
+
+#### Task `view`
+
+#### Task `admin`
+
+#### Task `account`
+
+#### Task `share`
 	
 ## WebApp
 
