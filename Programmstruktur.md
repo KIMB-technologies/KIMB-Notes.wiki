@@ -89,8 +89,96 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 		[] leeres Array
 
 #### Task `auth`
+- UserID aus Name und Authcode bestimmen
+
+		{
+			"username" : Username als String [a-z]
+			"authcode" : Authcode des Users [a-z0-9]
+		}
+
+	Antwort:
+
+		{
+			"id" : UserID des Users als String [a-z]^(30)
+			"admin" : Adminrechte vorhanden? [boolean]
+		}
+
+
+- Mittels Username und Passwort einen Authcode anfordern
+
+		{
+			"username" : Username als String [a-z]
+			"password" : Hex des SHA 256 Hashes des Passworts [a-z0-9]
+			(optional) "authcode" : leerer String, ohne Bedeutung
+		}
+
+	Antwort:
+
+		{
+			"name" : Username als String [a-z]
+			"id" : UserID des Users als String [a-z]^(30)
+			"admin" : Adminrechte vorhanden? [boolean]
+			"authcode" : neuer Authcode für den Account [a-z0-9]^(75)
+		}
 
 #### Task `list`
+
+- Notizliste anzeigen
+
+		{
+			"userid" : UserID als String
+		}
+
+	Antwort: sortiertes Array aus `user/user_*.json` (siehe [[Datenstruktur|Serveradministration#manuelle-%C3%84nderungen-an-der-datenstruktur]])
+
+- Notizliste bearbeiten (hoch, runter, archivieren)
+
+		{
+			"userid" : UserID als String
+			"art" : Auswahl der Möglichkeiten ("del" löschen, "up" nach oben bewegen, "down" nach unten bewegen)
+			"noteid" : NoteID der zu verschiebenden/ löschenden Notiz [a-f0-9]^(100)
+		}
+
+	Antwort
+
+		[
+			Erfolgreich [boolean],
+			Meldung über durchgeführte Änderung
+		]
+
+- Neue Notiz hinzufügen
+
+		{
+			"userid" : UserID als String
+			"name" : Name der neuen Notiz [a-z0-9A-Z]
+		}
+
+	Antwort
+
+		{
+			"id" : NoteID der neuen Notiz [a-f0-9]^(100)
+		}
+
+- Archiv aufrufen und daraus wiederherstellen
+
+		{
+			"userid" : UserID als String
+			"reload" : NoteID der wiederherzustellenden Notiz oder "none" um Liste zu zeigen [a-z0-9]
+		}
+
+	Antwort bei `"reload" : "none"`: Array von allen Notizen des Users im Archiv
+
+		[
+			{
+				"noteid" : NoteID der Notiz im Archiv
+				"name" : Name der Notiz
+				"geaendert" : Zeitpunkt der letzten Änderung String [H:i:s d.m.Y]
+			}, 
+			...
+		]
+
+	Antwort sonst: leeres Array
+
 
 #### Task `view`
 
