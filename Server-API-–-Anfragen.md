@@ -1,4 +1,4 @@
-### Anfragen
+# Anfragen
 Alle Anfragen werden als POST-Request an die dem Task und Server entsprechende URL gestellt.
 
 	https://<<notes-url>>/[rest/ajax].php?<<task>>
@@ -8,7 +8,7 @@ Im Folgenden sind die Parameter für `ajax.php` und `rest.php` gleich, falls die
 `authcode` und `userid` nicht aufgeführt sind, müssen sie bei REST Anfragen hinzugefügt
 werden.
 
-#### Antwort
+## Antwort
 Der Server antwortet immer mit einem JSON Objekt, welches mittels PHP erstellt wurde. 
 Der HTTP-Status-Code wird von KIMB-Notes nicht verändert, er zeigt nur Serverfehler und
 Fehlkonfigurationen an.
@@ -25,7 +25,7 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 
 
 
-#### Task `login`
+## Task `login`
 - User einloggen (mittels Session/ Cookie)
 
 		{
@@ -60,7 +60,7 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 
 		[] leeres Array
 
-#### Task `auth`
+## Task `auth`
 - UserID aus Name und Authcode bestimmen
 
 		{
@@ -93,7 +93,7 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 			"authcode" : neuer Authcode für den Account [a-z0-9]^(75)
 		}
 
-#### Task `list`
+## Task `list`
 
 - Notizliste anzeigen
 
@@ -151,7 +151,7 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 
 	Antwort sonst: leeres Array
 
-#### Task `view`
+## Task `view`
 
 - Notiz lesen/ Verlauf lesen/ Zeitpunkt der letzten Änderung lesen
 
@@ -269,8 +269,8 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 
 		String "done"
 
-#### Task `admin`
+## Task `admin`
 
-#### Task `account`
+## Task `account`
 
-#### Task `share`
+## Task `share`
