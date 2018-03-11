@@ -1,5 +1,9 @@
 ## Server API
 
+>
+> Behandelt Version `v1.0.0B`
+>
+
 Es gibt zwei Typen der API eine AJAX API, welche mit Sessions arbeitet und eine RESTful API,
 welche den Authentifikationscode aus Authentifikationslinks nutzt.
 
@@ -179,8 +183,123 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 
 	Antwort sonst: leeres Array
 
-
 #### Task `view`
+
+- Notiz lesen/ Verlauf lesen/ Zeitpunkt der letzten Änderung lesen
+
+	{
+		"userid" : UserID als String
+		"noteid" : NoteID der zu lesenden Notiz
+		"history" : Auswahl zwischen 2 (einfach lesen), 3 (3 Verlauf), 4 (letzte Änderung) [integer]
+	}
+	
+	Antwort bei einer leeren Notiz
+
+		{
+			"empty" : true (Notiz leer? [boolean])
+			"geandert" : Zeitpunkt der letzten Änderung (jetzt) [unix timestamp]
+		}
+
+	Antwort bei `"history" : 2`
+
+		{
+			"name" : Name der Notiz
+			"id" : NoteID der Notiz
+			"content" : Inhalt der Notiz, markdown
+			"geandert" : Zeitpunkt der letzten Änderung [unix timestamp]
+			"empty" : Notiz leer? [boolean]
+		}
+
+	Antwort bei `"history" : 3`: Array mit den verschiedenen Versionen (aktuellste oben)
+
+		[
+			{
+				"diff" : Diff zwischen den Versionen, html
+				"time" : Zeitpunkt der Version String [H:i:s d.m.Y]
+				"text" : Notiz in der Version, markdown
+			},
+			...
+		]
+
+	Antwort bei `"history" : 4`
+
+		Zeitpunkt der letzten Änderung [unix timestamp]
+
+- Notiz schreiben
+
+		{
+			userid : UserID als String
+			noteid : NoteID der zu schreibenden Notiz
+			note : {
+				name : Name der Notiz
+				cont : Inhalt der Notiz, markdown
+			}
+		}
+
+	>
+	> Eine Version im Verlauf wird angelegt, falls die letzte Änderung mehr als 10 Minuten her ist oder
+	> der alte und der neue Inhalt weniger als 80 % Ähnlichkeit aufweisen.
+	>
+
+	>
+	> Der Name der Notiz ist hier änderbar, er wird aber nur in der Notiz, nicht
+	> in der Notizliste geändert.
+	>
+
+	Antwort
+
+		[
+			erfolgreich? [boolean],
+			"Aenderung" oder "Keine Aenderung",
+			Meldung zum Verlauf (bei Änderung),
+			Zeitpunkt der letzten Änderung (jetzt) [unix timestamp]
+		]
+
+	>
+	> Die Übergabe der Zeitpunkte der letzten Änderung sind dazu da, Änderungen auf einem anderen Gerät erkennen
+	> zu können.
+	>
+	> Um Ungenauigkeiten zu verhindern wir immer die Serverzeit genommen, auch wenn man sie lokal bestimmen könnte.
+	>
+
+- Freigaben verwalten
+
+	>
+	> Geht nicht für leere Notizen!
+	>
+
+		{
+			'userid' : UserID
+			'noteid' : NoteID der zu schreibenden Notiz
+			(optional) 'share' : { // löschen oder erstellen
+				'authcode' : Code der Freigabe (nicht Authcode des Users!) [A-Za-z0-9]^(75)
+					// authcode == leer um neu zu erstellen, andernfalls zu löschende Freigabe 
+				'edit' : Bearbeiten der neuen Freigabe erlauben? [boolean]
+				'name' : Name für die neue Freigabe
+			}
+		}
+
+	Antwort ohne `"share"`: Array über alle Freigaben
+
+		[
+			{
+				"authcode": Code der Freigabe [A-Za-z0-9]^(75)
+				"edit": Bearbeiten erlaubt? [boolean]
+				"lastAccessed": Zeitpunkt des letzten Aufrufs als String [H:i:s d.m.Y]
+				"accesses": Anzahl der Aufrufe [integer]
+				"created": Zeitpunkt der Erstellung als String [H:i:s d.m.Y]
+				"name": Name der Freigabe
+			},
+			...
+		]
+
+	Antwort `"share""authcode" : "leer"`: neue Freigabe erstellen
+
+		String "added"
+
+	Antwort sonst: Freigabe löschen
+
+		String "done"
 
 #### Task `admin`
 
@@ -214,15 +333,15 @@ Weiterhin gibt es:
 - Admin-Dialog
     - User erstellen und löschen
 - Notizarchiv
-    - Erlaubt es gelöscht (archivierte) Notizen wiederzuholen.
+    - Erlaubt es gelöschte (archivierte) Notizen wiederzuholen.
 - Freigaben
     - Präsentiert dem User die Freigaben
 - Offline-Manager
-    - Speichert die Offline-Änderungen an Notizen und lädt sie sobald wie möglich hoch.
+    - Speichert die Offline-Änderungen an Notizen und lädt sie so bald wie möglich hoch.
 
 ### Globale Funktionen und Variablen
 
-- Globale Variablen Allgemein (sowas wie allgemeine API)
+- Globale Variablen Allgemein (sowas wie public Attribute)
     - `JSON : userinformation = { "name": String, "id": String, "admin" : bool , "authcode" : String }`
         - allgemeine Userdaten werden hier verfügbar gehalten
         - wird im localStorage gesichert 
@@ -234,7 +353,7 @@ Weiterhin gibt es:
     - `bool : systemRESTAPI`
         - `true`, wenn die WebApp REST API nutzt
         - wird von *Login* gesetzt und von `ajax_request` beachtet
-- Globale Funktionen Allgemein (sowas wie allgemeine API)
+- Globale Funktionen Allgemein (sowas wie public Methoden)
     - `void review( enabled )`
        - einen der drei Bereich im DOM anzeigen, die anderen ausblenden
        - `enabled : (login, noteview, noteslist, globalloader)`
