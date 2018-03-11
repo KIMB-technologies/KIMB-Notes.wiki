@@ -21,6 +21,7 @@
     - [[Andere-Betriebssysteme|Desktop-Application#andere-betriebssysteme]]
 - **[[Programmstruktur|Programmstruktur]]**
     - [[Server API|Programmstruktur#server-api]]
+        - *[[Server API – Anfragen|Server-API-–-Anfragen]]*
     - [[WebApp|Programmstruktur#webapp]]
     - [[Desktop-Application|Programmstruktur#desktop-application]]
 
