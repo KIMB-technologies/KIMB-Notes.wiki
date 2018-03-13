@@ -155,11 +155,11 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 
 - Notiz lesen/ Verlauf lesen/ Zeitpunkt der letzten Änderung lesen
 
-	{
-		"userid" : UserID als String
-		"noteid" : NoteID der zu lesenden Notiz
-		"history" : Auswahl zwischen 2 (einfach lesen), 3 (3 Verlauf), 4 (letzte Änderung) [integer]
-	}
+		{
+			"userid" : UserID als String
+			"noteid" : NoteID der zu lesenden Notiz
+			"history" : Auswahl zwischen 2 (einfach lesen), 3 (3 Verlauf), 4 (letzte Änderung) [integer]
+		}
 	
 	Antwort bei einer leeren Notiz
 
@@ -271,6 +271,120 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 
 ## Task `admin`
 
+>
+> Zugriff nur möglich für User die Adminrechte haben.
+>
+
+- Liste der User anzeigen
+
+		{
+			"userid" : UserID des zugreifenden Admins
+			"art" : "list"
+		}
+
+	Antwort
+
+		{
+			"list" : [
+				{
+					"username" : Username des Users [a-z]
+					"userid" : UserID des Users [a-z]^(30)
+					"admin" : Hat User Adminrechte? [boolean]
+				},
+				... // Array über alle User
+			],
+			"salt" : Salt für ein neues Passwort [A-Za-z0-9]^(40)
+		}
+
+- User hinzufügen
+
+		{
+			"userid" : UserID des zugreifenden Admins
+			"art" : "add",
+			"user" : {
+				"name" : Username des neuen Users (darf nicht vergegeben sein) [a-z]
+				"admin" : Soll neuer User Adminrechte bekommen? [boolean]
+				"password" : Passworthash in HEX des neuen Users [sha256(sha256(<pass>) '+' <salt>)]
+				"salt" : Salt, welches für Passworthash genutzt wurde
+			}
+		}
+
+	Antwort
+
+		{
+			"done": Erfolgreich erstellt? [boolean]
+		}
+
+- User löschen
+
+		{
+			"userid" : UserID des zugreifenden Admins
+			"art" : "del",
+			"deluserid" : UserID des zu löschenden Users
+		}
+
+	Antwort
+
+		{
+			"done": Erfolgreich gelöscht? [boolean]
+		}
+
+	>
+	> Es wird nur der Account, nicht aber die Notizen des Users gelöscht!
+	>
+
 ## Task `account`
+
+- Salt erstellen
+
+		{
+			"userid" : UserID	
+		}
+
+	Antwort
+
+		Salt für ein neues Passwort [A-Za-z0-9]^(40)
+
+- Passwort ändern
+
+		{
+			"userid" : UserID	
+			"newpass" : Passworthash in HEX des neuen Users [sha256(sha256(<pass>) '+' <salt>)]
+			"salt" : Salt, welches für Passworthash genutzt wurde
+		}
+
+	Antwort
+
+		true // wenn Änderung erfolgreich
+
+- Authcodes auflisten/ erstellen/ löschen
+
+		{
+			"userid" : UserID	
+			"art" :  Auswahl der Möglichkeiten ( "list" Codes auflisten, "new" Neuen Code erstellen, "del" Code löschen)
+			"id" : ID des Codes beim Löschen oder nicht-leerer String
+		}
+
+	Antwort `"art" : "list"`: `false` wenn keine Codes vorhanden, andernfalls Array über alle Codes
+
+		[
+			{
+				"time" : Zeitpunkt der letzten Nutzung als String [d.m.Y H:i:s]
+				"code" : die ersten zehn Stellen des Codes
+				"id" : ID des Code (SHA256 Hash des Codes in HEX)
+			},
+			...
+		]
+
+	Antwort `"art" : "new"`: der vollständige neue Authcode `[a-z0-9]^(75)`
+
+	>
+	> Hier ist die einzige Stituation in der der Server den vollen Code ausgibt, wenn er nicht gespeichert
+	> wird, dann ist der Code weg und er muss gelöscht und ein neuer erstellt werden.
+	>
+
+	Antwort `"art" : "del"` (es wird der Code erlöscht, dessen Hash in `id` angegeben wird)
+
+		true // wenn löschen erfolgreich
 
 ## Task `share`
