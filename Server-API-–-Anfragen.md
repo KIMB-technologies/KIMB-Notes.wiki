@@ -388,3 +388,39 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 		true // wenn löschen erfolgreich
 
 ## Task `share`
+
+- Freigabe öffnen
+
+		{
+			"authcode" : Authcode der Freigabe, nicht des Users
+		}
+
+	Antwort
+
+		{
+			"name" : Name der freigegeben Notiz
+			"id" => NoteID der freigegeben Notiz
+			"content" => Inhalt der freigegebenen Notiz, markdown
+			"geandert" => Zeitpunklt der letzten Änderung [unix timestamp]
+			"edit" => Bearbeitung der Freigabe erlaubt? [boolean]
+		}
+
+- Freigabe ändern (sofern bearbeiten erlaubt)
+
+		{
+			"authcode" : Authcode der Freigabe, nicht des Users
+			"cont" : neuer Inhalt der Freigabe, markdown
+		}
+
+	Antwort
+
+		[
+			erfolgreich? [boolean],
+			"Aenderung" oder "Keine Aenderung",
+			Meldung zum Verlauf (bei Änderung),
+			Zeitpunkt der letzten Änderung (jetzt) [unix timestamp]
+		]
+
+	>
+	> Schreiben des Verlaufs wie bei Task `view`.
+	>
