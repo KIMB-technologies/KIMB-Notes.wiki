@@ -17,15 +17,15 @@ https://notes.example.com/ajax.php?login
 Jeder Task bestimmt weitere (POST-)Parameter, bei denen auch die Reihenfolge definiert ist.
 Die meisten Tasks (inkl. Parameter) sind für REST und AJAX gleich.
 
-| Task      | `ajax.php` | `rest.php` | Beschreibung                                                            |
-|:----------|:----------:|:----------:|:------------------------------------------------------------------------|
-| `login`   | &#10004;   | &#10008;   | Session erstellen (User einloggen), User ausloggen, Status abfragen     |
-| `auth`    | &#10008;   | &#10004;   | Authcode erstellen, UserID bestimmen                                    |
-| `list`    | &#10004;   | &#10004;   | Liste lesen und bearbeiten, Notizarchiv                                 |
-| `view`    | &#10004;   | &#10004;   | Datei lesen und schreiben, Verlauf, Freigaben bearbeiten                |
-| `admin`   | &#10004;   | &#10004;   | User hinzufügen und löschen                                             |
-| `account` | &#10004;   | &#10004;   | Authcode erstellen und löschen, Passwort ändern                         |
-| `share`   | &#10004;   | &#10008;   | Inhalt der Freigaben lesen und schreiben (RESTful, trotzdem `ajax.php`) |
+| Task                                                 | `ajax.php` | `rest.php` | Beschreibung                                                            |
+|:-----------------------------------------------------|:----------:|:----------:|:------------------------------------------------------------------------|
+| [`login`](./../Server-API-–-Anfragen#task-login)     | &#10004;   | &#10008;   | Session erstellen (User einloggen), User ausloggen, Status abfragen     |
+| [`auth`](./../Server-API-–-Anfragen#task-auth)       | &#10008;   | &#10004;   | Authcode erstellen, UserID bestimmen                                    |
+| [`list`](./../Server-API-–-Anfragen#task-list)       | &#10004;   | &#10004;   | Liste lesen und bearbeiten, Notizarchiv                                 |
+| [`view`](./../Server-API-–-Anfragen#task-view)       | &#10004;   | &#10004;   | Datei lesen und schreiben, Verlauf, Freigaben bearbeiten                |
+| [`admin`](./../Server-API-–-Anfragen#task-admin)     | &#10004;   | &#10004;   | User hinzufügen und löschen                                             |
+| [`account`](./../Server-API-–-Anfragen#task-account) | &#10004;   | &#10004;   | Authcode erstellen und löschen, Passwort ändern                         |
+| [`share`](./../Server-API-–-Anfragen#task-share)     | &#10004;   | &#10008;   | Inhalt der Freigaben lesen und schreiben (RESTful, trotzdem `ajax.php`) |
 
 Bei Anfragen an die REST API muss immer die UserID (`userid`) und ein Authcode (`authcode`) mittels POST angegeben werden (Ausnahmen in `auth`).  
 Bei Anfragen an die AJAX API müssen Cookies korrekt behandelt werden und weiterhin hat die Session eine Lebensdauer.
