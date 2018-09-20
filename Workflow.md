@@ -59,7 +59,7 @@ Als Renderer für die Markdown Eingaben kommt [Marked](https://github.com/chjj/m
 			
 Dabei wird ein etwas veränderter Renderer sowie die Optionen GitHub Flavored Markdown `gfm` und Tabellen `tables` genutzt.  
 Ein gute Einleitung in die Syntax von Markdown befindet sich [hier](https://guides.github.com/features/mastering-markdown/#syntax).  
-(Aktuell wird GitHub Flavored Markdown nicht vollständig untersützt, es fehlen: Task Lists, SHA references, Issue references within a repository, Username @mentions, Emoji - siehe [Issues](https://github.com/kimbtech/KIMB-Notes/issues) für geplante Features).
+(Aktuell wird GitHub Flavored Markdown nicht vollständig untersützt, es fehlen: Task Lists, SHA references, Issue references within a repository, Username @mentions, Emoji - siehe [Issues](https://github.com/KIMB-technologies/KIMB-Notes/issues) für geplante Features).
 
 #### Codeblöcke
 Ein Codeblock hat folgende Form, wobei `lang` für die Sprache des Inhaltes steht (ohne Sprachangabe kein Syntaxhighlighting/ Rendering):

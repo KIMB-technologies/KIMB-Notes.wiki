@@ -5,7 +5,7 @@
 > JSON-Dateien.
 >
 
-1. Unter [Releases](https://github.com/kimbtech/KIMB-Notes/releases) kann die aktuellste Version
+1. Unter [Releases](https://github.com/KIMB-technologies/KIMB-Notes/releases) kann die aktuellste Version
 von KIMB-Notes-Server heruntergeladen werden.  
 Wählen Sie einfach die ZIP oder TarGz und entpacken Sie diese auf dem gewünschten Webserver.  
 Im Folgen gehen wir davon aus, dass der Ordner mit dem Inhalt des Archivs unter `https://notes.example.com/`
