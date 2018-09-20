@@ -2,7 +2,7 @@
 > **Informationen zur [KIMB-Notes-Desktop-Application](https://github.com/KIMB-technologies/KIMB-Notes-Desktop/)**
 >
 
-Die Desktop-Applikation kann unter [Releases](https://github.com/kimbtech/KIMB-Notes-Desktop/releases) für Windows, macOS und Linux heruntergeladen werden (nur 64-bit).
+Die Desktop-Applikation kann unter [Releases](https://github.com/kimb-technologies/KIMB-Notes-Desktop/releases) für Windows, macOS und Linux heruntergeladen werden (nur 64-bit).
 
 Nach dem Entpacken des Downloads wird die Desktop-Application durch Ausführen der `KIMB-Notes-Desktop[.exe/.app]`
 gestartet. Eine Installation im Betriebssystem ist unter Windows und Linux nicht vorgesehen. Man kann aber eine Verknüpfung erstellen.
@@ -25,7 +25,7 @@ Außerdem ist im Menü der Freigabebetrachter verfügbar, mit dem Freigaben aufg
 Da die Application auf dem Electron-Framework aufbaut, ist sie auch auf anderen Betriebssystemen lauffähig.
 1. Laden Sie die passende Version von Electron [hier](https://github.com/electron/electron/releases) herunter.
 2. Entpacken Sie die Datei und gehen Sie in den `resources`-Ordner.
-3. Laden Sie die `app.asar.zip` [hier](https://github.com/kimbtech/KIMB-Notes-Desktop/releases) herunter und entpacken Sie auch diese.
+3. Laden Sie die `app.asar.zip` [hier](https://github.com/kimb-technologies/KIMB-Notes-Desktop/releases) herunter und entpacken Sie auch diese.
 4. Kopieren Sie nun die `app.asar` in den `resources`-Ordner.
 5. Verlassen Sie den `resources`-Ordner wieder und starten Sie `electron[.exe\.app]`, nun sollte KIMB-Notes-Desktop starten.
 
