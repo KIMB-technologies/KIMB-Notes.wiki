@@ -1,5 +1,5 @@
 >
-> **Informationen zur [KIMB-Notes-Desktop-Application](https://github.com/kimbtech/KIMB-Notes-Desktop/)**
+> **Informationen zur [KIMB-Notes-Desktop-Application](https://github.com/KIMB-technologies/KIMB-Notes-Desktop/)**
 >
 
 Die Desktop-Applikation kann unter [Releases](https://github.com/kimbtech/KIMB-Notes-Desktop/releases) für Windows, macOS und Linux heruntergeladen werden (nur 64-bit).
