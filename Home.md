@@ -1,5 +1,5 @@
 >
-> Allgemeine Informationen, Tipps und Hinweise zu [KIMB-Notes](https://github.com/kimbtech/KIMB-Notes/).
+> Allgemeine Informationen, Tipps und Hinweise zu [KIMB-Notes](https://github.com/KIMB-technologies/KIMB-Notes/).
 >
 
 - **[[Workflow|Workflow]]**
