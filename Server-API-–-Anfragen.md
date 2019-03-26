@@ -107,7 +107,7 @@ Im folgenden werden nur die Daten in `"data"` angegeben.
 
 		{
 			"userid" : UserID als String
-			"art" : Auswahl der Möglichkeiten ("del" löschen, "up" nach oben bewegen, "down" nach unten bewegen)
+			"art" : Auswahl der Möglichkeiten ("del" löschen, "up" nach oben bewegen, "down" nach unten bewegen, "star" hervorgehoben invertieren)
 			"noteid" : NoteID der zu verschiebenden/ löschenden Notiz [a-f0-9]^(100)
 		}
 
