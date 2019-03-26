@@ -22,7 +22,7 @@ Außerdem ist im Menü der Freigabebetrachter verfügbar, mit dem Freigaben aufg
 >
 
 >
-> Die Version 1.2.0 der Desktop-App benötigt eine Server-Version von V1.0.3 Final.
+> Die Version 1.2.0 der Desktop-App benötigt eine Server-Version von V1.0.3 Final oder neuer.
 >
 
 ### Andere Betriebssysteme
