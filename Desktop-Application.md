@@ -21,6 +21,10 @@ Außerdem ist im Menü der Freigabebetrachter verfügbar, mit dem Freigaben aufg
 > ausschließlich die REST API genutzt wird.
 >
 
+>
+> Die Version 1.2.0 der Desktop-App benötigt eine Server-Version von V1.0.3 Final.
+>
+
 ### Andere Betriebssysteme
 Da die Application auf dem Electron-Framework aufbaut, ist sie auch auf anderen Betriebssystemen lauffähig.
 1. Laden Sie die passende Version von Electron [hier](https://github.com/electron/electron/releases) herunter.
