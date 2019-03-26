@@ -154,7 +154,8 @@ In der Datei befindet sich eine Array mit Objekten für jede Notiz, die dieser U
     {
         "name": "String (Name der Notiz in der Notizliste; änderbar)",
         "noteid": "String (ID der Notiz; nicht änderbar)",
-        "position": Integer ( Sortierung in der Notizliste, größer weiter oben; änderbar)
+        "position": Integer (Sortierung in der Notizliste, größer weiter oben; änderbar),
+        "starred": Boolean (Notiz hervorheben, optional)
     },
 
 **`note_*.history.json` & `note_*.json` - Inhalt der Notiz**:
@@ -171,6 +172,5 @@ Die `note_*.json`, wobei das `*` für die ID der Notiz steht, enthält ein einfa
     }
 
 Die `note_*.history.json`, wobei das `*` für die ID der Notiz steht, enthält ein einfaches Array mit den verschiedenen Versionen der Notiz. Wobei auch jeweils der Zeitpunkt der Version gespeichert ist.
-
 
 
