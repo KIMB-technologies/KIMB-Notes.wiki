@@ -133,6 +133,8 @@ Mit vorhandener Internetverbindung werden die Inhalte der jeweiligen Notizen lok
 > (z.B.: Freigabe, Verlauf, Notizarchiv, Authentifikationslinks bearbeiten).
 >
 
+Wird der Hinweis, dass man im Offline-Modus ist fälschlicher weise angezeigt, so kann man durch einen Klick auf diesen eine erneute Verbindung versuchen.
+
 >
 > Achtung, sollte man an mehreren Geräten Offline Änderungen an der gleichen Notiz vornehmen, besteht die
 > Gefahr, dass Daten überschrieben werden.
