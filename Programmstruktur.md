@@ -1,7 +1,7 @@
 ## Server API
 
 >
-> Behandelt Version `v1.0.0B`
+> Behandelt Version `v1.1.0`
 >
 
 Es gibt zwei Typen der API eine AJAX API, welche mit Sessions arbeitet und eine RESTful API,
