@@ -27,6 +27,8 @@ Mit den Pfeilen &darr; und &uarr; können Sie die Reihenfolge Ihrer Notizen änd
 Notizen können nicht gelöscht werden, um Datenverlust zu verhindern. Um eine Notiz jedoch aus der 
 Liste zu verbannen lässt sie sich mittels &#x21bb; archivieren. Sie ist dann immernoch vollständig aus dem Notizarchiv wiederherstellbar. 
 
+Mit dem Stern &starf; können Notizen als wichtig hervorgehoben werden, wichtige Notizen können nicht sofort archiviert werden.
+
 >
 > Es ist möglich zwei Notizen mit dem gleichen Namen zu erstellen, sie lassen sich intern durch IDs
 > eindeutig identifizieren. (Aus Gründen der Übersicht ist davon aber abzuraten.) 
