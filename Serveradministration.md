@@ -46,6 +46,8 @@ Es gibt ein [Docker Image](https://hub.docker.com/r/kimbtechnologies/kimb_notes)
    - `CONF_syspoll` Abstand in Sekunden in denen der Sever nach Änderungen an der Notiz gefragt wird, z.B. `30`.
    - `USER_name` *(optional)*  Ein Username für den initialen Administrator (Account wird neu erstellt, falls nicht vorhanden).
    - `USER_password` *(optional)* Ein Passwort für den initialen Administrator (Ist der Account vorhanden, wir das Passwort neu geschrieben).
+        > Es ist sinnvoll die `USER_*` Variablen zu entfernen sobald der User erstellt wurde.   
+        > Sollte es zu einer Fehlermeldung `fopen(/php-code/data/user/userslist.json.lock) failed` beim Start des Container kommen, bitte mit `docker-compose up --force-recreate` erneut versuchen.
 3. KIMB-Notes sollte unter der gewählten URL bzw. dem gewählten Port verfügbar sein.
 4. **Updates** können einfach durch pullen des aktuellen Images durchgeführt werden.
 
