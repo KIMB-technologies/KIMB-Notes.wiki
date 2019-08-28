@@ -1,5 +1,7 @@
 ## Installation
 
+- [Docker Installation](#docker-installation)
+
 >
 > KIMB-Notes wurde für PHP 7 entwickelt und speichert seine Datein in einer Verzeichnisstruktur mittels
 > JSON-Dateien.
@@ -30,6 +32,22 @@ Inhalte des Ordners `/system/` nach `/` verschoben werden, der leere Ordner `/sy
 > mittles `php -S localhost:8000` einen Server starten.  
 > KIMB-Notes finden Sie dann unter http://localhost:8000/system/
 >
+
+### Docker Installation
+Es gibt ein [Docker Image](https://hub.docker.com/r/kimbtechnologies/kimb_notes), welches KIMB-Notes mit PHP und einem Nginx Server beinhaltet.
+
+1. Die [docker-compose.yml](https://github.com/KIMB-technologies/KIMB-Notes/blob/master/docker-compose.yml) herunterladen. 
+2. Die Parameter anpassen.
+   Für die Konfiguration wird `environment` genutzt:
+   - `CONF_domain` Die Domain unter der KIMB-Notes erreichbar sein wird, z.B. `http://localhost:8080`.
+   - `CONF_impressum_name` Der Name für einen Link der unten auf der Seite erscheint, z.B. `Impressum`.
+   - `CONF_impressum_url` Die URL auf den der Link unten auf der Seite zeigen soll.
+   - `CONF_markdown_info` Soll ein Link auf die Markdown-Hinweisseite angezeigt werden (`true, false`).
+   - `CONF_syspoll` Abstand in Sekunden in denen der Sever nach Änderungen an der Notiz gefragt wird, z.B. `30`.
+   - `USER_name` *(optional)*  Ein Username für den initialen Administrator (Account wird neu erstellt, falls nicht vorhanden).
+   - `USER_password` *(optional)* Ein Passwort für den initialen Administrator (Ist der Account vorhanden, wir das Passwort neu geschrieben).
+3. KIMB-Notes sollte unter der gewählten URL bzw. dem gewählten Port verfügbar sein.
+4. **Updates** können einfach durch pullen des aktuellen Images durchgeführt werden.
 
 ### Eigene Builds und Entwicklung
 
