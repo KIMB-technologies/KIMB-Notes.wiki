@@ -117,8 +117,9 @@ Beim Aufruf einer Freigaben wird direkt die Notiz gezeigt, wenn aktiviert, inklu
 Eine Speicherung erfolg hier erst mit einem Klick auf `Schließen`. 
 
 ## Offline Modus
-> Aktuelle Versionen von Google Chrome unterstützen keinen WebCache mehr, daher gibt es dort keinen Offline-Modus (Stand 9.11.2021).
+> Aktuelle Versionen von Google Chrome unterstützen keinen WebCache mehr, daher gibt es dort **keinen Offline-Modus (Stand 9.11.2021)**.
 > Siehe auch [#21](https://github.com/KIMB-technologies/KIMB-Notes/issues/21) für einen neuen Offline-Modus.
+
 KIMB-Notes besitzt einen Offline Modus, welcher mittels WebCache erstellt wurde.
 
 Das heißt, dass beim ersten Aufruf von KIMB-Notes das gesamte Tool im Browser gespeichert wird und danach auch ohne Internetverbindung aufgerufen werden kann (einfach den Link aufrufen, bzw. den Shortcut auf dem Homescreen).
