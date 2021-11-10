@@ -1,5 +1,5 @@
-KIMB-Notes kann als WebApp auf dem Desktop und Smartphones installiert und genutzt werden.
-Die Installation ist dabei nur eine angepasste Einrichtung des Webseite im Webbrowser, sodass KIMB-Notes in einem eigenen
+KIMB-Notes kann als WebApp auf dem Desktop oder Smartphone installiert und genutzt werden.
+Die Installation ist dabei nur eine angepasste Einrichtung der Webseite im Webbrowser, sodass KIMB-Notes in einem eigenen
 Browserfenster (wie ein eigenes Programm) geöffnet wird.
 
 
