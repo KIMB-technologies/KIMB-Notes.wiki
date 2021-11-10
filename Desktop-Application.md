@@ -1,3 +1,5 @@
+**Die Desktop Application ist ab dem 09.11.2021 deprecated und wird nicht mit Updates versorgt!**
+
 >
 > **Informationen zur [KIMB-Notes-Desktop-Application](https://github.com/KIMB-technologies/KIMB-Notes-Desktop/)**
 >
