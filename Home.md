@@ -20,6 +20,9 @@
     - [[Manuelle Änderungen an der Datenstruktur|Serveradministration#manuelle-%C3%84nderungen-an-der-datenstruktur]]
 - **[[Desktop-Application|Desktop-Application]]**
     - [[Andere-Betriebssysteme|Desktop-Application#andere-betriebssysteme]]
+- **[[WebApp|WebApp]]**
+    - [[Desktop|WebApp#desktop]]
+    - [[Mobil|WebApp#mobil]]
 - **[[Programmstruktur|Programmstruktur]]**
     - [[Server API|Programmstruktur#server-api]]
         - *[[Anfragen|Server-API-–-Anfragen]]*
